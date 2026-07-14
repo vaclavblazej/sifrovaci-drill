@@ -1,0 +1,34 @@
+[project]
+name = "sifry"
+version = "0.2.0"
+description = "Trenažér šifrovacích principů — morseovka, semafor, braille a další"
+readme = "README.md"
+requires-python = ">=3.12"
+keywords = ["cipher", "morse", "semaphore", "braille", "trainer", "tui", "czech"]
+classifiers = [
+    "Environment :: Console",
+    "Natural Language :: Czech",
+    "Programming Language :: Python :: 3",
+    "Topic :: Education",
+    "Topic :: Games/Entertainment :: Puzzle Games",
+]
+dependencies = [
+    "textual>=1.0",
+    "platformdirs>=4.0",
+]
+
+[project.scripts]
+sifry = "sifry.__main__:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "ty",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sifry"]
